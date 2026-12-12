@@ -1,0 +1,1306 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>С Новым годом!</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@600;700&family=Manrope:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+* { margin: 0; padding: 0; box-sizing: border-box; }
+
+:root {
+  --bg: #fdf6ec;
+  --text: #2a1a10;
+  --text-soft: #6b5340;
+  --card: #ffffff;
+  --accent: #b8860b;
+  --border: rgba(42,26,16,0.12);
+  --shadow: 0 8px 32px rgba(42,26,16,0.1);
+  --gold-grad: linear-gradient(135deg, #b8860b, #f4d35e, #b8860b);
+}
+
+body.dark {
+  --bg: #140a08;
+  --text: #f5e6d3;
+  --text-soft: #c4a888;
+  --card: #241412;
+  --accent: #ffd700;
+  --border: rgba(245,230,211,0.12);
+  --shadow: 0 8px 32px rgba(0,0,0,0.5);
+  --gold-grad: linear-gradient(135deg, #ffd700, #fff4b0, #ffd700);
+}
+
+body {
+  font-family: 'Manrope', system-ui, sans-serif;
+  background: var(--bg);
+  color: var(--text);
+  transition: background 0.5s, color 0.5s;
+  overflow-x: hidden;
+  min-height: 100vh;
+  line-height: 1.65;
+}
+
+#snow, #fireworks {
+  position: fixed;
+  top: 0; left: 0;
+  width: 100%; height: 100%;
+  pointer-events: none;
+}
+#snow { z-index: 1; }
+#fireworks { z-index: 99; }
+
+/* ===== УПРАВЛЕНИЕ ===== */
+.top-controls {
+  position: fixed;
+  top: 24px; right: 24px;
+  display: flex;
+  gap: 12px;
+  z-index: 100;
+}
+.ctrl-btn {
+  width: 52px; height: 52px;
+  border-radius: 50%;
+  border: 1px solid var(--border);
+  background: var(--card);
+  box-shadow: var(--shadow);
+  cursor: pointer;
+  font-size: 22px;
+  transition: transform 0.3s;
+  display: flex; align-items: center; justify-content: center;
+}
+.ctrl-btn:hover { transform: scale(1.1) rotate(15deg); }
+.icon-moon { display: none; }
+body.dark .icon-sun { display: none; }
+body.dark .icon-moon { display: inline; }
+
+/* ===== ГИРЛЯНДА СВЕРХУ ===== */
+.garland-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: 20px 40px;
+  position: relative;
+  z-index: 10;
+}
+.garland-top .bulb {
+  width: 14px; height: 14px;
+  border-radius: 50%;
+  animation: blink 2.4s infinite;
+  position: relative;
+}
+.garland-top .bulb::before {
+  content: '';
+  position: absolute;
+  top: -6px; left: 50%;
+  transform: translateX(-50%);
+  width: 2px; height: 6px;
+  background: var(--border);
+}
+@keyframes blink {
+  0%, 100% { opacity: 1; transform: scale(1); }
+  50% { opacity: 0.3; transform: scale(0.75); }
+}
+
+/* ===== КОНТЕНТ ===== */
+main {
+  position: relative;
+  z-index: 5;
+  max-width: 780px;
+  margin: 0 auto;
+  padding: 20px 24px 80px;
+}
+
+/* ===== HERO ===== */
+.hero { text-align: center; padding: 30px 0 50px; }
+.hero-ornament {
+  font-size: 1.4rem;
+  letter-spacing: 0.6em;
+  color: var(--accent);
+  margin-bottom: 20px;
+  padding-left: 0.6em;
+}
+.title {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: clamp(2.6rem, 9vw, 5rem);
+  font-weight: 700;
+  line-height: 1;
+  margin-bottom: 16px;
+}
+.title .accent {
+  background: var(--gold-grad);
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+  display: block;
+  font-style: italic;
+}
+.subtitle {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: clamp(1.1rem, 3vw, 1.4rem);
+  color: var(--text-soft);
+  font-style: italic;
+  margin-top: 12px;
+}
+
+/* ===== КАРТОЧКИ ===== */
+.card {
+  background: var(--card);
+  border-radius: 24px;
+  padding: 40px 36px;
+  box-shadow: var(--shadow);
+  border: 1px solid var(--border);
+  margin-bottom: 32px;
+  opacity: 0;
+  transform: translateY(24px);
+  transition: opacity 0.8s, transform 0.8s;
+  position: relative;
+}
+.card.visible { opacity: 1; transform: translateY(0); }
+.card::before {
+  content: '';
+  position: absolute;
+  top: 0; left: 50%;
+  transform: translateX(-50%);
+  width: 60px; height: 3px;
+  background: var(--gold-grad);
+  border-radius: 0 0 3px 3px;
+}
+.greeting {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 1.25rem;
+  line-height: 1.8;
+  text-align: center;
+}
+.greeting p { margin-bottom: 16px; }
+.greeting p:last-child { margin-bottom: 0; }
+.greeting em { color: var(--accent); font-style: italic; }
+
+h2 {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: clamp(1.6rem, 5vw, 2.2rem);
+  font-weight: 700;
+  margin-bottom: 8px;
+  text-align: center;
+}
+.h2-sub {
+  text-align: center;
+  color: var(--text-soft);
+  font-size: 0.95rem;
+  font-style: italic;
+  margin-bottom: 28px;
+}
+
+/* ===== КАРТИНКИ ===== */
+.image-section {
+  margin-bottom: 40px;
+  opacity: 0;
+  transform: translateY(24px);
+  transition: opacity 0.8s, transform 0.8s;
+}
+.image-section.visible { opacity: 1; transform: translateY(0); }
+.image-section.centered { max-width: 480px; margin-left: auto; margin-right: auto; }
+.img-wrap {
+  position: relative;
+  overflow: hidden;
+  border-radius: 24px;
+  box-shadow: var(--shadow);
+  border: 1px solid var(--border);
+  background: #0a0820;
+}
+.img-wrap canvas, .img-wrap svg { display: block; width: 100%; height: auto; }
+#forestCanvas { aspect-ratio: 2 / 1; }
+.img-caption {
+  text-align: center;
+  color: var(--text-soft);
+  margin-top: 14px;
+  font-style: italic;
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 1.05rem;
+}
+
+/* ===== ПОЖЕЛАНИЯ ===== */
+.wishes { margin-bottom: 48px; }
+.wishes-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+  gap: 20px;
+}
+.wish-card {
+  background: var(--card);
+  border-radius: 20px;
+  padding: 32px 24px;
+  text-align: center;
+  border: 1px solid var(--border);
+  box-shadow: var(--shadow);
+  transition: transform 0.3s, box-shadow 0.3s, opacity 0.8s;
+  opacity: 0;
+  transform: translateY(24px);
+  position: relative;
+  overflow: hidden;
+}
+.wish-card.visible { opacity: 1; transform: translateY(0); }
+.wish-card:hover {
+  transform: translateY(-8px);
+  box-shadow: 0 16px 40px rgba(0,0,0,0.18);
+}
+.wish-card::after {
+  content: '';
+  position: absolute;
+  bottom: 0; left: 0;
+  width: 100%; height: 3px;
+  background: var(--gold-grad);
+  opacity: 0.6;
+}
+.wish-icon { font-size: 2.8rem; margin-bottom: 14px; display: block; }
+.wish-card h3 {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 1.3rem;
+  font-weight: 700;
+  margin-bottom: 8px;
+}
+.wish-card p {
+  color: var(--text-soft);
+  font-size: 0.92rem;
+  font-style: italic;
+}
+
+/* ===== ЁЛКА ИЗ ИСКР ===== */
+.tree-section {
+  text-align: center;
+  padding: 40px 0 30px;
+  opacity: 0;
+  transform: translateY(24px);
+  transition: opacity 0.8s, transform 0.8s;
+}
+.tree-section.visible { opacity: 1; transform: translateY(0); }
+
+.tree-canvas-wrap {
+  position: relative;
+  max-width: 400px;
+  margin: 0 auto 24px;
+  border-radius: 24px;
+  background: radial-gradient(ellipse at center bottom, rgba(255, 215, 0, 0.08), transparent 70%);
+}
+
+#treeCanvas {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 400 / 500;
+  cursor: crosshair;
+  touch-action: none;
+  border-radius: 24px;
+}
+
+.tree-progress {
+  position: absolute;
+  bottom: 12px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 220px;
+  max-width: 70%;
+  height: 4px;
+  background: rgba(128, 128, 128, 0.15);
+  border-radius: 2px;
+  overflow: hidden;
+  box-shadow: 0 1px 3px rgba(0,0,0,0.15);
+}
+.tree-progress-bar {
+  height: 100%;
+  width: 0%;
+  background: linear-gradient(90deg, #ff4d4d, #ffd700, #7cff6b, #4dd2ff, #ff7ae0);
+  border-radius: 2px;
+  transition: width 0.25s ease-out;
+}
+
+.hint {
+  margin-top: 22px;
+  color: var(--text-soft);
+  font-style: italic;
+  transition: all 0.5s;
+}
+.hint.celebrate {
+  color: var(--accent);
+  font-weight: 700;
+  font-style: normal;
+  font-size: 1.15rem;
+  animation: pulse 1.2s ease-in-out infinite alternate;
+}
+@keyframes pulse {
+  from { transform: scale(1); }
+  to { transform: scale(1.06); }
+}
+
+/* ===== ФУТЕР ===== */
+footer {
+  text-align: center;
+  padding: 50px 0 30px;
+  color: var(--text-soft);
+  font-size: 0.95rem;
+  font-family: 'Cormorant Garamond', serif;
+}
+.footer-ornament {
+  font-size: 1.6rem;
+  letter-spacing: 0.4em;
+  color: var(--accent);
+  margin-bottom: 20px;
+}
+.footer-line {
+  font-size: 1.15rem;
+  font-style: italic;
+  margin-bottom: 8px;
+}
+.footer-names {
+  font-size: 1.3rem;
+  color: var(--text);
+  font-weight: 600;
+  margin-top: 4px;
+}
+
+@media (max-width: 600px) {
+  .ctrl-btn { width: 44px; height: 44px; font-size: 18px; }
+  .top-controls { top: 16px; right: 16px; gap: 8px; }
+  .card { padding: 28px 24px; }
+  .greeting { font-size: 1.1rem; }
+  .hero { padding: 20px 0 30px; }
+  .garland-top { padding: 16px 20px; }
+  .tree-progress { width: 160px; }
+}
+</style>
+</head>
+<body>
+
+<canvas id="snow"></canvas>
+<canvas id="fireworks"></canvas>
+
+<div class="garland-top" id="garlandTop"></div>
+
+<div class="top-controls">
+  <button class="ctrl-btn" id="musicToggle" aria-label="Включить музыку">🔇</button>
+  <button class="ctrl-btn" id="themeToggle" aria-label="Сменить тему">
+    <span class="icon-sun">☀️</span>
+    <span class="icon-moon">🌙</span>
+  </button>
+</div>
+
+<main>
+
+  <section class="hero">
+    <div class="hero-ornament">❄ ✦ ❄</div>
+    <h1 class="title">
+      С Новым
+      <span class="accent">годом!</span>
+    </h1>
+    <p class="subtitle">Пусть сбудется всё, о чём мечтается</p>
+  </section>
+
+  <!-- ===== ЛЕС (canvas) ===== -->
+  <section class="image-section">
+    <div class="img-wrap">
+      <canvas id="forestCanvas"></canvas>
+    </div>
+    <p class="img-caption">Зимний лес — место, где рождается волшебство</p>
+  </section>
+
+  <!-- ПОЗДРАВЛЕНИЕ -->
+  <section class="card">
+    <div class="greeting">
+      <p>Дорогие друзья!</p>
+      <p>От всего сердца поздравляю вас с Новым годом. Пусть наступающий год принесёт <em>тепло</em>, <em>уют</em> и много поводов для радости. Пусть рядом будут близкие, а каждый день — маленькое чудо.</p>
+      <p>Пусть за окном кружит снег, а в доме горит свет, и всё самое важное будет рядом. 🎄</p>
+    </div>
+  </section>
+
+  <!-- ПОЖЕЛАНИЯ -->
+  <section class="wishes">
+    <h2>Пожелания на год</h2>
+    <p class="h2-sub">Простые, но самые важные</p>
+    <div class="wishes-grid">
+      <div class="wish-card">
+        <span class="wish-icon">🌟</span>
+        <h3>Здоровье</h3>
+        <p>Крепкое, как декабрьский мороз</p>
+      </div>
+      <div class="wish-card">
+        <span class="wish-icon">🎁</span>
+        <h3>Вдохновение</h3>
+        <p>На всё, что давно хотелось</p>
+      </div>
+      <div class="wish-card">
+        <span class="wish-icon">💫</span>
+        <h3>Любовь</h3>
+        <p>Тёплую, настоящую, взаимную</p>
+      </div>
+      <div class="wish-card">
+        <span class="wish-icon">🏡</span>
+        <h3>Уют</h3>
+        <p>В доме, в сердце, в каждом дне</p>
+      </div>
+      <div class="wish-card">
+        <span class="wish-icon">🎉</span>
+        <h3>Радость</h3>
+        <p>Мелкую, но каждый день</p>
+      </div>
+      <div class="wish-card">
+        <span class="wish-icon">🌍</span>
+        <h3>Путешествия</h3>
+        <p>Куда давно хотелось, и ещё дальше</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- СНЕГОВИК -->
+  <section class="image-section centered">
+    <div class="img-wrap">
+      <svg viewBox="0 0 900 900" xmlns="http://www.w3.org/2000/svg">
+        <defs>
+          <linearGradient id="ssky" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0" stop-color="#2a1210"/>
+            <stop offset="1" stop-color="#8a5a3a"/>
+          </linearGradient>
+          <linearGradient id="sground" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0" stop-color="#fdf6ec"/>
+            <stop offset="1" stop-color="#d8c8b0"/>
+          </linearGradient>
+        </defs>
+        <rect width="900" height="900" fill="url(#ssky)"/>
+        <g fill="#fff" opacity="0.85">
+          <circle cx="100" cy="100" r="2"/>
+          <circle cx="300" cy="80" r="1.5"/>
+          <circle cx="600" cy="120" r="2"/>
+          <circle cx="800" cy="60" r="1.5"/>
+          <circle cx="750" cy="200" r="1"/>
+          <circle cx="150" cy="250" r="1.5"/>
+        </g>
+        <path d="M0,900 L0,700 Q300,650 450,680 Q600,650 900,700 L900,900 Z" fill="url(#sground)"/>
+        <ellipse cx="450" cy="790" rx="180" ry="25" fill="#000" opacity="0.2"/>
+        <circle cx="450" cy="640" r="150" fill="#fafcff"/>
+        <circle cx="450" cy="440" r="115" fill="#fafcff"/>
+        <circle cx="450" cy="280" r="85" fill="#fafcff"/>
+        <circle cx="450" cy="590" r="8" fill="#1a1a1a"/>
+        <circle cx="450" cy="650" r="8" fill="#1a1a1a"/>
+        <circle cx="450" cy="710" r="8" fill="#1a1a1a"/>
+        <circle cx="420" cy="260" r="7" fill="#1a1a1a"/>
+        <circle cx="480" cy="260" r="7" fill="#1a1a1a"/>
+        <polygon points="450,285 495,295 450,305" fill="#ff7a1a"/>
+        <path d="M410,310 Q450,340 490,310" stroke="#1a1a1a" stroke-width="4" fill="none" stroke-linecap="round"/>
+        <rect x="400" y="180" width="100" height="15" rx="3" fill="#1a1a1a"/>
+        <rect x="415" y="120" width="70" height="65" fill="#1a1a1a"/>
+        <rect x="415" y="170" width="70" height="10" fill="#a8231a"/>
+        <path d="M370,350 Q450,380 530,350 L540,380 Q450,410 360,380 Z" fill="#a8231a"/>
+        <path d="M510,375 L540,470 L510,480 L490,385 Z" fill="#a8231a"/>
+        <line x1="345" y1="440" x2="240" y2="380" stroke="#6b4b2a" stroke-width="8" stroke-linecap="round"/>
+        <line x1="345" y1="440" x2="240" y2="410" stroke="#6b4b2a" stroke-width="6" stroke-linecap="round"/>
+        <line x1="555" y1="440" x2="660" y2="380" stroke="#6b4b2a" stroke-width="8" stroke-linecap="round"/>
+        <line x1="555" y1="440" x2="660" y2="410" stroke="#6b4b2a" stroke-width="6" stroke-linecap="round"/>
+      </svg>
+    </div>
+    <p class="img-caption">Снеговик передаёт привет 👋</p>
+  </section>
+
+  <!-- ===== ЁЛКА ИЗ ИСКР ===== -->
+  <section class="tree-section">
+    <h2>Зажги ёлку</h2>
+    <p class="h2-sub">Проведи пальцем или мышкой по ёлке — огни вспыхнут за тобой</p>
+    <div class="tree-canvas-wrap">
+      <canvas id="treeCanvas"></canvas>
+      <div class="tree-progress">
+        <div class="tree-progress-bar" id="treeProgress"></div>
+      </div>
+    </div>
+    <p class="hint" id="hint">Проведи по ёлке ↓</p>
+  </section>
+
+  <!-- ДОМИК -->
+  <section class="image-section">
+    <div class="img-wrap">
+      <svg viewBox="0 0 1200 600" xmlns="http://www.w3.org/2000/svg">
+        <defs>
+          <linearGradient id="hsky" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0" stop-color="#1a0f0c"/>
+            <stop offset="0.7" stop-color="#3a1a18"/>
+            <stop offset="1" stop-color="#6a3a2a"/>
+          </linearGradient>
+          <radialGradient id="windowglow">
+            <stop offset="0" stop-color="#ffd966" stop-opacity="0.9"/>
+            <stop offset="1" stop-color="#ffb84d" stop-opacity="0"/>
+          </radialGradient>
+        </defs>
+        <rect width="1200" height="600" fill="url(#hsky)"/>
+        <g fill="#fff" opacity="0.8">
+          <circle cx="100" cy="80" r="1.5"/>
+          <circle cx="300" cy="60" r="2"/>
+          <circle cx="500" cy="100" r="1.5"/>
+          <circle cx="800" cy="70" r="2"/>
+          <circle cx="1050" cy="90" r="1.5"/>
+          <circle cx="1150" cy="180" r="1"/>
+        </g>
+        <path d="M0,600 L0,480 Q400,450 600,470 Q800,450 1200,490 L1200,600 Z" fill="#f0e0c8"/>
+        <g fill="#1e5a36">
+          <polygon points="150,530 220,350 290,530"/>
+          <polygon points="900,530 970,340 1040,530"/>
+          <polygon points="1050,540 1110,380 1170,540"/>
+        </g>
+        <rect x="450" y="320" width="300" height="180" fill="#6b4b2a"/>
+        <g stroke="#4a3018" stroke-width="2">
+          <line x1="450" y1="340" x2="750" y2="340"/>
+          <line x1="450" y1="370" x2="750" y2="370"/>
+          <line x1="450" y1="400" x2="750" y2="400"/>
+          <line x1="450" y1="430" x2="750" y2="430"/>
+          <line x1="450" y1="460" x2="750" y2="460"/>
+        </g>
+        <polygon points="420,320 600,200 780,320" fill="#3a2018"/>
+        <path d="M420,320 Q510,300 600,200 Q690,300 780,320 L780,335 Q690,315 600,215 Q510,315 420,335 Z" fill="#fdf6ec"/>
+        <rect x="680" y="230" width="35" height="80" fill="#5a3018"/>
+        <g fill="#e8d8c0" opacity="0.5">
+          <circle cx="700" cy="210" r="12"/>
+          <circle cx="710" cy="185" r="15"/>
+          <circle cx="720" cy="160" r="18"/>
+        </g>
+        <circle cx="530" cy="400" r="60" fill="url(#windowglow)"/>
+        <circle cx="680" cy="400" r="60" fill="url(#windowglow)"/>
+        <rect x="500" y="370" width="60" height="60" fill="#ffd966" stroke="#4a3018" stroke-width="4"/>
+        <line x1="530" y1="370" x2="530" y2="430" stroke="#4a3018" stroke-width="3"/>
+        <line x1="500" y1="400" x2="560" y2="400" stroke="#4a3018" stroke-width="3"/>
+        <rect x="650" y="370" width="60" height="60" fill="#ffd966" stroke="#4a3018" stroke-width="4"/>
+        <line x1="680" y1="370" x2="680" y2="430" stroke="#4a3018" stroke-width="3"/>
+        <line x1="650" y1="400" x2="710" y2="400" stroke="#4a3018" stroke-width="3"/>
+        <rect x="575" y="410" width="50" height="90" fill="#4a3018"/>
+        <circle cx="615" cy="455" r="3" fill="#b8860b"/>
+        <g>
+          <circle cx="440" cy="325" r="5" fill="#ff4d4d"/>
+          <circle cx="480" cy="310" r="5" fill="#ffd700"/>
+          <circle cx="520" cy="295" r="5" fill="#4dd2ff"/>
+          <circle cx="560" cy="280" r="5" fill="#7cff6b"/>
+          <circle cx="600" cy="270" r="5" fill="#ff7ae0"/>
+          <circle cx="640" cy="280" r="5" fill="#ff9f43"/>
+          <circle cx="680" cy="295" r="5" fill="#ff4d4d"/>
+          <circle cx="720" cy="310" r="5" fill="#ffd700"/>
+          <circle cx="760" cy="325" r="5" fill="#4dd2ff"/>
+        </g>
+      </svg>
+    </div>
+    <p class="img-caption">И сказочный домик, где всегда ждут</p>
+  </section>
+
+  <footer>
+    <div class="footer-ornament">❄ ✦ ❄</div>
+    <p class="footer-line">С любовью и верой в чудеса,</p>
+    <p class="footer-names">🎅 Дед Мороз и Снегурочка</p>
+  </footer>
+
+</main>
+
+<script>
+/* ============================================================
+   ОБЩЕЕ
+   ============================================================ */
+const dpr = window.devicePixelRatio || 1;
+
+/* ============================================================
+   СНЕГ
+   ============================================================ */
+const snowCanvas = document.getElementById('snow');
+const snowCtx = snowCanvas.getContext('2d');
+const fwCanvas = document.getElementById('fireworks');
+const fwCtx = fwCanvas.getContext('2d');
+let W, H;
+
+function resizeMain() {
+  W = snowCanvas.width = window.innerWidth;
+  H = snowCanvas.height = window.innerHeight;
+  fwCanvas.width = window.innerWidth;
+  fwCanvas.height = window.innerHeight;
+}
+window.addEventListener('resize', resizeMain);
+resizeMain();
+
+const flakes = [];
+for (let i = 0; i < 90; i++) {
+  flakes.push({
+    x: Math.random() * W, y: Math.random() * H,
+    r: Math.random() * 2.4 + 0.4,
+    d: Math.random() * 1 + 0.3,
+    vx: (Math.random() - 0.5) * 0.5,
+    opacity: Math.random() * 0.6 + 0.3
+  });
+}
+
+function drawSnow() {
+  snowCtx.clearRect(0, 0, W, H);
+  const isDark = document.body.classList.contains('dark');
+  snowCtx.fillStyle = isDark ? 'rgba(255,255,255,0.9)' : 'rgba(180,150,120,0.5)';
+  flakes.forEach(f => {
+    snowCtx.beginPath();
+    snowCtx.globalAlpha = f.opacity;
+    snowCtx.arc(f.x, f.y, f.r, 0, Math.PI * 2);
+    snowCtx.fill();
+    f.y += f.d;
+    f.x += f.vx + Math.sin(f.y * 0.008) * 0.4;
+    if (f.y > H) { f.y = -5; f.x = Math.random() * W; }
+    if (f.x > W) f.x = 0;
+    if (f.x < 0) f.x = W;
+  });
+  snowCtx.globalAlpha = 1;
+  requestAnimationFrame(drawSnow);
+}
+drawSnow();
+
+/* ============================================================
+   ГИРЛЯНДА
+   ============================================================ */
+function makeGarlandTop(el, count) {
+  const colors = ['#ff4d4d', '#ffd700', '#4dd2ff', '#7cff6b', '#ff7ae0', '#ff9f43'];
+  for (let i = 0; i < count; i++) {
+    const c = colors[i % colors.length];
+    const bulb = document.createElement('span');
+    bulb.className = 'bulb';
+    bulb.style.background = c;
+    bulb.style.boxShadow = `0 0 14px ${c}`;
+    bulb.style.animationDelay = (Math.random() * 2).toFixed(2) + 's';
+    el.appendChild(bulb);
+  }
+}
+makeGarlandTop(document.getElementById('garlandTop'), 14);
+
+/* ============================================================
+   ТЕМА
+   ============================================================ */
+document.getElementById('themeToggle').addEventListener('click', () => {
+  document.body.classList.toggle('dark');
+  drawForest();
+});
+
+/* ============================================================
+   ФЕЙЕРВЕРК
+   ============================================================ */
+let fwParticles = [];
+let fwAnimating = false;
+let burstsActive = false;
+const fwColors = ['#ff4d4d', '#ffd700', '#4dd2ff', '#7cff6b', '#ff7ae0', '#ff9f43', '#ffffff'];
+
+function spawnFirework(x, y) {
+  const count = 70 + Math.floor(Math.random() * 50);
+  const color = fwColors[Math.floor(Math.random() * fwColors.length)];
+  const color2 = fwColors[Math.floor(Math.random() * fwColors.length)];
+  for (let i = 0; i < count; i++) {
+    const angle = (Math.PI * 2 * i) / count + Math.random() * 0.3;
+    const speed = 2 + Math.random() * 4;
+    fwParticles.push({
+      x, y,
+      vx: Math.cos(angle) * speed,
+      vy: Math.sin(angle) * speed,
+      life: 1,
+      decay: 0.012 + Math.random() * 0.015,
+      color: Math.random() > 0.5 ? color : color2,
+      size: 1.5 + Math.random() * 2
+    });
+  }
+}
+
+function startFireworks() {
+  if (fwAnimating) return;
+  fwAnimating = true;
+  burstsActive = true;
+  let burstCount = 0;
+  const bursts = setInterval(() => {
+    const x = fwCanvas.width * (0.15 + Math.random() * 0.7);
+    const y = fwCanvas.height * (0.15 + Math.random() * 0.45);
+    spawnFirework(x, y);
+    burstCount++;
+    if (burstCount >= 8) { clearInterval(bursts); burstsActive = false; }
+  }, 350);
+  fwLoop();
+}
+
+function fwLoop() {
+  fwCtx.globalCompositeOperation = 'destination-out';
+  fwCtx.fillStyle = 'rgba(0,0,0,0.18)';
+  fwCtx.fillRect(0, 0, fwCanvas.width, fwCanvas.height);
+  fwCtx.globalCompositeOperation = 'source-over';
+
+  fwParticles.forEach(p => {
+    p.x += p.vx; p.y += p.vy;
+    p.vy += 0.05;
+    p.vx *= 0.985; p.vy *= 0.985;
+    p.life -= p.decay;
+    if (p.life > 0) {
+      fwCtx.globalAlpha = p.life;
+      fwCtx.fillStyle = p.color;
+      fwCtx.beginPath();
+      fwCtx.arc(p.x, p.y, p.size, 0, Math.PI * 2);
+      fwCtx.fill();
+    }
+  });
+
+  fwParticles = fwParticles.filter(p => p.life > 0);
+  fwCtx.globalAlpha = 1;
+
+  if (fwParticles.length > 0 || burstsActive) requestAnimationFrame(fwLoop);
+  else fwAnimating = false;
+}
+
+/* ============================================================
+   МУЗЫКА — «В лесу родилась ёлочка»
+   ============================================================ */
+let audioCtx = null;
+let musicPlaying = false;
+let musicTimeouts = [];
+const musicBtn = document.getElementById('musicToggle');
+
+const NOTE_FREQ = {
+  'C4': 261.63, 'D4': 293.66, 'E4': 329.63, 'F4': 349.23,
+  'G4': 392.00, 'A4': 440.00, 'B4': 493.88,
+  'C5': 523.25, 'D5': 587.33, 'E5': 659.25, 'F5': 698.46,
+  'G5': 783.99, 'A5': 880.00, 'B5': 987.77, 'C6': 1046.50
+};
+const MELODY = [
+  ['E4',0.35],['E4',0.35],['E4',0.35],['E4',0.35],['E4',0.35],['F4',0.35],['G4',0.7],
+  ['G4',0.35],['E4',0.35],['E4',0.35],['D4',0.35],['C4',0.9],
+  ['D4',0.35],['F4',0.35],['F4',0.35],['F4',0.35],['F4',0.35],['G4',0.35],['A4',0.7],
+  ['A4',0.35],['G4',0.35],['F4',0.35],['E4',0.35],['D4',0.9],
+  ['E4',0.35],['E4',0.35],['E4',0.35],['E4',0.35],['E4',0.35],['F4',0.35],['G4',0.7],
+  ['G4',0.35],['E4',0.35],['E4',0.35],['D4',0.35],['C4',0.9],
+  ['D4',0.35],['F4',0.35],['F4',0.35],['F4',0.35],['F4',0.35],['G4',0.35],['A4',0.7],
+  ['A4',0.35],['G4',0.35],['F4',0.35],['E4',0.35],['D4',0.9],
+  ['C4',1.3]
+];
+
+function playNote(freq, duration, startTime) {
+  if (!audioCtx) return;
+  const osc = audioCtx.createOscillator();
+  const gain = audioCtx.createGain();
+  osc.type = 'triangle';
+  osc.frequency.value = freq;
+  gain.gain.setValueAtTime(0, startTime);
+  gain.gain.linearRampToValueAtTime(0.16, startTime + 0.01);
+  gain.gain.exponentialRampToValueAtTime(0.001, startTime + duration);
+  osc.connect(gain);
+  gain.connect(audioCtx.destination);
+  osc.start(startTime);
+  osc.stop(startTime + duration);
+}
+
+function playMelody() {
+  if (!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+  if (audioCtx.state === 'suspended') audioCtx.resume();
+  clearTimeouts();
+  const now = audioCtx.currentTime + 0.1;
+  let t = 0;
+  MELODY.forEach(([note, dur]) => {
+    playNote(NOTE_FREQ[note], dur * 0.92, now + t);
+    t += dur;
+  });
+  const loopTimeout = setTimeout(() => { if (musicPlaying) playMelody(); }, t * 1000 + 900);
+  musicTimeouts.push(loopTimeout);
+}
+
+function clearTimeouts() {
+  musicTimeouts.forEach(t => clearTimeout(t));
+  musicTimeouts = [];
+}
+
+musicBtn.addEventListener('click', () => {
+  if (!musicPlaying) {
+    musicPlaying = true;
+    musicBtn.textContent = '🔊';
+    playMelody();
+  } else {
+    musicPlaying = false;
+    musicBtn.textContent = '🔇';
+    clearTimeouts();
+    if (audioCtx) audioCtx.suspend();
+  }
+});
+
+/* ============================================================
+   ЛЕС НА CANVAS
+   ============================================================ */
+const forestCanvas = document.getElementById('forestCanvas');
+const fctx = forestCanvas.getContext('2d');
+
+function drawForest() {
+  const cssW = forestCanvas.clientWidth;
+  const cssH = forestCanvas.clientHeight;
+  if (!cssW || !cssH) return;
+
+  forestCanvas.width = cssW * dpr;
+  forestCanvas.height = cssH * dpr;
+  fctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+  const W = cssW, H = cssH;
+
+  const isDark = document.body.classList.contains('dark');
+
+  // ===== НЕБО =====
+  const skyGrad = fctx.createLinearGradient(0, 0, 0, H);
+  if (isDark) {
+    skyGrad.addColorStop(0, '#0a0820');
+    skyGrad.addColorStop(0.55, '#1a1848');
+    skyGrad.addColorStop(1, '#3a2a58');
+  } else {
+    skyGrad.addColorStop(0, '#2a1840');
+    skyGrad.addColorStop(0.55, '#5a3a70');
+    skyGrad.addColorStop(1, '#a86a80');
+  }
+  fctx.fillStyle = skyGrad;
+  fctx.fillRect(0, 0, W, H);
+
+  // ===== ЛУНА =====
+  const moonX = W * 0.8, moonY = H * 0.22, moonR = H * 0.09;
+  const moonGlow = fctx.createRadialGradient(moonX, moonY, moonR, moonX, moonY, moonR * 3.5);
+  moonGlow.addColorStop(0, 'rgba(255, 244, 208, 0.55)');
+  moonGlow.addColorStop(0.5, 'rgba(255, 244, 208, 0.15)');
+  moonGlow.addColorStop(1, 'rgba(255, 244, 208, 0)');
+  fctx.fillStyle = moonGlow;
+  fctx.fillRect(0, 0, W, H);
+  fctx.fillStyle = '#fff4d0';
+  fctx.beginPath();
+  fctx.arc(moonX, moonY, moonR, 0, Math.PI * 2);
+  fctx.fill();
+
+  // ===== ЗВЁЗДЫ =====
+  for (let i = 0; i < 100; i++) {
+    const x = Math.random() * W;
+    const y = Math.random() * H * 0.65;
+    const r = Math.random() * 1.4 + 0.3;
+    fctx.globalAlpha = 0.4 + Math.random() * 0.6;
+    fctx.fillStyle = '#ffffff';
+    fctx.beginPath();
+    fctx.arc(x, y, r, 0, Math.PI * 2);
+    fctx.fill();
+  }
+  fctx.globalAlpha = 1;
+
+  // ===== ФУНКЦИЯ РИСОВАНИЯ ЕЛИ =====
+  function drawFir(x, baseY, height, color, snowOpacity) {
+    const w = height * 0.6;
+    const tiers = 3 + Math.floor(Math.random() * 2);
+    const tierH = height / tiers;
+
+    // Ствол (для крупных)
+    if (height > H * 0.25) {
+      fctx.fillStyle = '#1a0f08';
+      fctx.fillRect(x - height * 0.025, baseY - tierH * 0.15, height * 0.05, tierH * 0.5);
+    }
+
+    // Ярусы
+    for (let i = 0; i < tiers; i++) {
+      const tierY = baseY - i * tierH * 0.85 - tierH;
+      const tierW = w * (1 - i * 0.15);
+      fctx.fillStyle = color;
+      fctx.beginPath();
+      fctx.moveTo(x, tierY);
+      fctx.lineTo(x - tierW / 2, tierY + tierH);
+      fctx.lineTo(x + tierW / 2, tierY + tierH);
+      fctx.closePath();
+      fctx.fill();
+    }
+
+    // Снежные шапки
+    if (snowOpacity > 0) {
+      fctx.strokeStyle = `rgba(255,255,255,${snowOpacity})`;
+      fctx.lineCap = 'round';
+      for (let i = 0; i < tiers; i++) {
+        const tierY = baseY - i * tierH * 0.85 - tierH;
+        const tierW = w * (1 - i * 0.15);
+        const branches = 3 + Math.floor(Math.random() * 2);
+        for (let b = 0; b < branches; b++) {
+          const pct = (b + 1) / (branches + 1);
+          const by = tierY + tierH * pct;
+          const halfW = (tierW / 2) * pct;
+          const segLen = halfW * 0.55;
+          fctx.lineWidth = Math.max(1, height * 0.006) + Math.random() * 1.2;
+          // Левый мазок
+          fctx.beginPath();
+          fctx.moveTo(x - halfW + 2, by + 1);
+          fctx.quadraticCurveTo(x - halfW + segLen * 0.5, by - 2, x - halfW + segLen, by + 1);
+          fctx.stroke();
+          // Правый мазок
+          fctx.beginPath();
+          fctx.moveTo(x + halfW - segLen, by + 1);
+          fctx.quadraticCurveTo(x + halfW - segLen * 0.5, by - 2, x + halfW - 2, by + 1);
+          fctx.stroke();
+        }
+      }
+    }
+  }
+
+  // ===== СЛОИ ЛЕСА =====
+  const groundY = H * 0.78;
+
+  // Дальний лес (туман)
+  const farColor = isDark ? 'rgba(45, 55, 90, 0.5)' : 'rgba(70, 60, 100, 0.45)';
+  for (let i = 0; i < 30; i++) {
+    const x = Math.random() * W;
+    const h = H * (0.1 + Math.random() * 0.14);
+    drawFir(x, groundY + Math.random() * H * 0.04, h, farColor, 0);
+  }
+
+  // Средний лес
+  const midColor = isDark ? '#152a1a' : '#2a3a28';
+  for (let i = 0; i < 16; i++) {
+    const x = Math.random() * W;
+    const h = H * (0.22 + Math.random() * 0.18);
+    drawFir(x, groundY + H * 0.08 + Math.random() * H * 0.05, h, midColor, 0.75);
+  }
+
+  // Ближний лес (крупные, по краям и центру)
+  const nearColor = isDark ? '#0a1a10' : '#182a18';
+  const bigTrees = [
+    { x: W * 0.06, y: groundY + H * 0.22, h: H * 0.6 },
+    { x: W * 0.94, y: groundY + H * 0.22, h: H * 0.65 },
+    { x: W * 0.2, y: groundY + H * 0.15, h: H * 0.45 },
+    { x: W * 0.82, y: groundY + H * 0.15, h: H * 0.42 }
+  ];
+  bigTrees.forEach(t => drawFir(t.x, t.y, t.h, nearColor, 0.95));
+
+  // ===== ЗЕМЛЯ / СУГРОБЫ =====
+  const snowGrad = fctx.createLinearGradient(0, H * 0.82, 0, H);
+  if (isDark) {
+    snowGrad.addColorStop(0, 'rgba(180, 195, 220, 0.85)');
+    snowGrad.addColorStop(1, 'rgba(120, 140, 170, 1)');
+  } else {
+    snowGrad.addColorStop(0, 'rgba(250, 240, 235, 0.95)');
+    snowGrad.addColorStop(1, 'rgba(200, 190, 200, 1)');
+  }
+  fctx.fillStyle = snowGrad;
+  fctx.beginPath();
+  fctx.moveTo(0, H * 0.9);
+  for (let x = 0; x <= W; x += W / 20) {
+    const bump = Math.sin(x * 0.015) * H * 0.025 + Math.random() * H * 0.015;
+    fctx.lineTo(x, H * 0.88 + bump);
+  }
+  fctx.lineTo(W, H);
+  fctx.lineTo(0, H);
+  fctx.closePath();
+  fctx.fill();
+
+  // ===== ТРОПИНКА =====
+  const pathGrad = fctx.createLinearGradient(0, H * 0.82, 0, H);
+  if (isDark) {
+    pathGrad.addColorStop(0, 'rgba(80, 90, 120, 0.35)');
+    pathGrad.addColorStop(1, 'rgba(50, 60, 80, 0.65)');
+  } else {
+    pathGrad.addColorStop(0, 'rgba(160, 150, 170, 0.3)');
+    pathGrad.addColorStop(1, 'rgba(120, 110, 130, 0.55)');
+  }
+  fctx.fillStyle = pathGrad;
+  fctx.beginPath();
+  fctx.moveTo(W * 0.5 - W * 0.02, H * 0.86);
+  fctx.quadraticCurveTo(W * 0.5, H * 0.92, W * 0.5 - W * 0.06, H);
+  fctx.lineTo(W * 0.5 + W * 0.06, H);
+  fctx.quadraticCurveTo(W * 0.5, H * 0.92, W * 0.5 + W * 0.02, H * 0.86);
+  fctx.closePath();
+  fctx.fill();
+}
+
+// Первая отрисовка после загрузки
+setTimeout(drawForest, 50);
+window.addEventListener('resize', () => setTimeout(drawForest, 100));
+
+/* ============================================================
+   ЁЛКА ИЗ ИСКР (canvas + свайп)
+   ============================================================ */
+const treeCanvas = document.getElementById('treeCanvas');
+const tctx = treeCanvas.getContext('2d');
+const TREE_W = 400, TREE_H = 500;
+
+function setupTreeCanvas() {
+  treeCanvas.width = TREE_W * dpr;
+  treeCanvas.height = TREE_H * dpr;
+  tctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+}
+setupTreeCanvas();
+window.addEventListener('resize', setupTreeCanvas);
+
+// Палитра
+const PALETTE = ['#ffd700', '#ff4d4d', '#4dd2ff', '#7cff6b', '#ff7ae0', '#ff9f43', '#ffffff'];
+
+// Ярусы ёлки (треугольники)
+const tiers = [
+  { top: [200, 35], left: [105, 185], right: [295, 185] },
+  { top: [200, 155], left: [70, 315], right: [330, 315] },
+  { top: [200, 275], left: [30, 455], right: [370, 455] }
+];
+
+function pointInTriangle(px, py, tri) {
+  const [ax, ay] = tri.top;
+  const [bx, by] = tri.left;
+  const [cx, cy] = tri.right;
+  const v0x = cx - ax, v0y = cy - ay;
+  const v1x = bx - ax, v1y = by - ay;
+  const v2x = px - ax, v2y = py - ay;
+  const dot00 = v0x * v0x + v0y * v0y;
+  const dot01 = v0x * v1x + v0y * v1y;
+  const dot02 = v0x * v2x + v0y * v2y;
+  const dot11 = v1x * v1x + v1y * v1y;
+  const dot12 = v1x * v2x + v1y * v2y;
+  const invDenom = 1 / (dot00 * dot11 - dot01 * dot01);
+  const u = (dot11 * dot02 - dot01 * dot12) * invDenom;
+  const v = (dot00 * dot12 - dot01 * dot02) * invDenom;
+  return (u >= 0) && (v >= 0) && (u + v < 1);
+}
+
+// Генерируем частицы
+const treeParticles = [];
+const GRID_STEP = 10;
+
+for (let y = 20; y < 465; y += GRID_STEP) {
+  for (let x = 15; x < 385; x += GRID_STEP) {
+    const jx = x + (Math.random() - 0.5) * GRID_STEP * 0.7;
+    const jy = y + (Math.random() - 0.5) * GRID_STEP * 0.7;
+    let inTree = false;
+    for (const tri of tiers) {
+      if (pointInTriangle(jx, jy, tri)) { inTree = true; break; }
+    }
+    if (inTree) {
+      treeParticles.push({
+        x: jx, y: jy,
+        color: PALETTE[Math.floor(Math.random() * PALETTE.length)],
+        size: 0.9 + Math.random() * 1.5,
+        phase: Math.random() * Math.PI * 2,
+        speed: 0.8 + Math.random() * 1.6,
+        lit: false,
+        litAmount: 0
+      });
+    }
+  }
+}
+
+// Искры шлейфа
+const trailSparks = [];
+
+function spawnTrailSparks(x, y, dx, dy) {
+  const count = 4 + Math.floor(Math.random() * 3);
+  for (let i = 0; i < count; i++) {
+    trailSparks.push({
+      x, y,
+      vx: dx * 0.4 + (Math.random() - 0.5) * 5,
+      vy: dy * 0.4 + (Math.random() - 0.5) * 5 - 0.8,
+      life: 1,
+      decay: 0.018 + Math.random() * 0.015,
+      color: PALETTE[Math.floor(Math.random() * PALETTE.length)],
+      size: 1.2 + Math.random() * 2.2
+    });
+  }
+}
+
+function updateTrailSparks() {
+  for (let i = trailSparks.length - 1; i >= 0; i--) {
+    const s = trailSparks[i];
+    s.x += s.vx;
+    s.y += s.vy;
+    s.vy += 0.09;
+    s.vx *= 0.95;
+    s.vy *= 0.95;
+    s.life -= s.decay;
+    if (s.life <= 0) trailSparks.splice(i, 1);
+  }
+}
+
+function drawTrailSparks() {
+  trailSparks.forEach(s => {
+    tctx.save();
+    tctx.globalAlpha = Math.max(0, s.life);
+    tctx.shadowBlur = 18;
+    tctx.shadowColor = s.color;
+    tctx.fillStyle = s.color;
+    tctx.beginPath();
+    tctx.arc(s.x, s.y, s.size * s.life, 0, Math.PI * 2);
+    tctx.fill();
+    tctx.restore();
+  });
+}
+
+// Звезда сверху
+function drawStar(alpha, ignited) {
+  tctx.save();
+  tctx.globalAlpha = alpha;
+  const size = ignited ? 22 : 15;
+  tctx.shadowBlur = ignited ? 35 : 10;
+  tctx.shadowColor = '#ffd700';
+  tctx.fillStyle = ignited ? '#ffd700' : '#c9a227';
+  tctx.beginPath();
+  for (let i = 0; i < 10; i++) {
+    const angle = (Math.PI * 2 * i) / 10 - Math.PI / 2;
+    const r = i % 2 === 0 ? size : size * 0.42;
+    const px = 200 + Math.cos(angle) * r;
+    const py = 25 + Math.sin(angle) * r;
+    if (i === 0) tctx.moveTo(px, py);
+    else tctx.lineTo(px, py);
+  }
+  tctx.closePath();
+  tctx.fill();
+  tctx.restore();
+}
+
+// ===== РИСОВАНИЕ ЁЛКИ =====
+let treeIgnited = false;
+let igniteProgress = 0;
+
+function drawTreeFrame(time) {
+  tctx.clearRect(0, 0, TREE_W, TREE_H);
+  const t = time / 1000;
+
+  // Золотая подсветка на земле
+  const groundGrad = tctx.createRadialGradient(200, 470, 10, 200, 470, 180);
+  groundGrad.addColorStop(0, 'rgba(255, 215, 0, ' + (treeIgnited ? 0.35 : 0.08) + ')');
+  groundGrad.addColorStop(1, 'rgba(255, 215, 0, 0)');
+  tctx.fillStyle = groundGrad;
+  tctx.fillRect(0, 350, 400, 150);
+
+  // Ствол
+  tctx.save();
+  tctx.fillStyle = '#3a2010';
+  tctx.beginPath();
+  tctx.moveTo(185, 440);
+  tctx.lineTo(185, 485);
+  tctx.lineTo(215, 485);
+  tctx.lineTo(215, 440);
+  tctx.closePath();
+  tctx.fill();
+  tctx.restore();
+
+  // Частицы ёлки
+  treeParticles.forEach(p => {
+    const flicker = 0.5 + 0.5 * Math.sin(t * p.speed + p.phase);
+
+    if (p.lit && p.litAmount < 1) {
+      p.litAmount = Math.min(1, p.litAmount + 0.04);
+    }
+
+    let alpha, size, glow;
+    if (p.litAmount > 0) {
+      alpha = (0.65 + 0.35 * flicker) * p.litAmount;
+      size = p.size * (1 + p.litAmount * 0.8);
+      glow = 15 * p.litAmount + 6 * flicker;
+    } else {
+      alpha = 0.08 + 0.12 * flicker;
+      size = p.size * 0.85;
+      glow = 3;
+    }
+
+    tctx.save();
+    tctx.globalAlpha = alpha;
+    tctx.shadowBlur = glow;
+    tctx.shadowColor = p.color;
+    tctx.fillStyle = p.color;
+    tctx.beginPath();
+    tctx.arc(p.x, p.y, size, 0, Math.PI * 2);
+    tctx.fill();
+    tctx.restore();
+  });
+
+  // Шлейф-искры
+  updateTrailSparks();
+  drawTrailSparks();
+
+  // Звезда
+  const starAlpha = treeIgnited ? 1 : 0.3 + 0.2 * Math.sin(t * 2.5);
+  drawStar(starAlpha, treeIgnited);
+
+  requestAnimationFrame(drawTreeFrame);
+}
+requestAnimationFrame(drawTreeFrame);
+
+// ===== ВЗАИМОДЕЙСТВИЕ =====
+let pointerActive = false;
+let lastPointer = { x: 0, y: 0 };
+
+function getCanvasCoords(e) {
+  const rect = treeCanvas.getBoundingClientRect();
+  return {
+    x: (e.clientX - rect.left) * (TREE_W / rect.width),
+    y: (e.clientY - rect.top) * (TREE_H / rect.height)
+  };
+}
+
+function igniteParticlesAt(x, y) {
+  if (treeIgnited) return;
+  const radius = 50;
+  const r2 = radius * radius;
+  let newlyLit = 0;
+  treeParticles.forEach(p => {
+    if (p.lit) return;
+    const dx = p.x - x;
+    const dy = p.y - y;
+    if (dx * dx + dy * dy < r2) {
+      p.lit = true;
+      newlyLit++;
+    }
+  });
+  if (newlyLit > 0) updateProgress();
+}
+
+function updateProgress() {
+  const litCount = treeParticles.filter(p => p.lit).length;
+  const total = treeParticles.length;
+  const pct = (litCount / total) * 100;
+  document.getElementById('treeProgress').style.width = Math.min(100, pct) + '%';
+
+  if (!treeIgnited && litCount / total > 0.55) {
+    fullIgnite();
+  }
+}
+
+function fullIgnite() {
+  treeIgnited = true;
+  treeParticles.forEach(p => { p.lit = true; });
+  document.getElementById('treeProgress').style.width = '100%';
+
+  startFireworks();
+
+  if (!musicPlaying) {
+    musicPlaying = true;
+    musicBtn.textContent = '🔊';
+    playMelody();
+  }
+
+  setTimeout(() => {
+    const hint = document.getElementById('hint');
+    hint.textContent = '🎄 С Новым годом! 🎄';
+    hint.classList.add('celebrate');
+  }, 700);
+}
+
+treeCanvas.addEventListener('pointerdown', (e) => {
+  e.preventDefault();
+  pointerActive = true;
+  try { treeCanvas.setPointerCapture(e.pointerId); } catch (err) {}
+  const { x, y } = getCanvasCoords(e);
+  lastPointer = { x, y };
+  spawnTrailSparks(x, y, 0, -3);
+  igniteParticlesAt(x, y);
+});
+
+treeCanvas.addEventListener('pointermove', (e) => {
+  if (!pointerActive) return;
+  e.preventDefault();
+  const { x, y } = getCanvasCoords(e);
+  const dx = x - lastPointer.x;
+  const dy = y - lastPointer.y;
+  spawnTrailSparks(x, y, dx * 0.35, dy * 0.35);
+  igniteParticlesAt(x, y);
+  lastPointer = { x, y };
+});
+
+treeCanvas.addEventListener('pointerup', () => { pointerActive = false; });
+treeCanvas.addEventListener('pointercancel', () => { pointerActive = false; });
+treeCanvas.addEventListener('pointerleave', () => { pointerActive = false; });
+
+/* ============================================================
+   ПОЯВЛЕНИЕ ПРИ СКРОЛЛЕ
+   ============================================================ */
+const observer = new IntersectionObserver((entries) => {
+  entries.forEach(e => { if (e.isIntersecting) e.target.classList.add('visible'); });
+}, { threshold: 0.15 });
+
+document.querySelectorAll('.card, .wish-card, .image-section, .tree-section').forEach(el => observer.observe(el));
+</script>
+
+</body>
+</html>
