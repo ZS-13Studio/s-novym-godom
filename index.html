@@ -75,7 +75,7 @@ body {
 body.dark .icon-sun { display: none; }
 body.dark .icon-moon { display: inline; }
 
-/* ===== ГИРЛЯНДА СВЕРХУ ===== */
+/* ===== ГИРЛЯНДА ===== */
 .garland-top {
   display: flex;
   justify-content: space-between;
@@ -114,7 +114,6 @@ main {
   padding: 20px 24px 80px;
 }
 
-/* ===== HERO ===== */
 .hero { text-align: center; padding: 30px 0 50px; }
 .hero-ornament {
   font-size: 1.4rem;
@@ -203,16 +202,27 @@ h2 {
 }
 .image-section.visible { opacity: 1; transform: translateY(0); }
 .image-section.centered { max-width: 480px; margin-left: auto; margin-right: auto; }
+
 .img-wrap {
   position: relative;
   overflow: hidden;
   border-radius: 24px;
   box-shadow: var(--shadow);
   border: 1px solid var(--border);
-  background: #0a0820;
+  background: linear-gradient(135deg, #1a0f0c 0%, #3a1a18 50%, #5a2a20 100%);
 }
-.img-wrap canvas, .img-wrap svg { display: block; width: 100%; height: auto; }
-#forestCanvas { aspect-ratio: 2 / 1; }
+
+.img-wrap.wide { aspect-ratio: 2 / 1; }
+.img-wrap.square { aspect-ratio: 1 / 1; }
+
+.img-wrap img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: opacity 0.8s;
+}
+
 .img-caption {
   text-align: center;
   color: var(--text-soft);
@@ -268,7 +278,7 @@ h2 {
   font-style: italic;
 }
 
-/* ===== ЁЛКА ИЗ ИСКР ===== */
+/* ===== ЁЛКА ===== */
 .tree-section {
   text-align: center;
   padding: 40px 0 30px;
@@ -398,10 +408,10 @@ footer {
     <p class="subtitle">Пусть сбудется всё, о чём мечтается</p>
   </section>
 
-  <!-- ===== ЛЕС (canvas) ===== -->
+  <!-- ===== КАРТИНКА 1: ЗИМНИЙ ЛЕС ===== -->
   <section class="image-section">
-    <div class="img-wrap">
-      <canvas id="forestCanvas"></canvas>
+    <div class="img-wrap wide">
+      <img src="img/forest.jpg" alt="Зимний лес" onerror="this.style.opacity='0'">
     </div>
     <p class="img-caption">Зимний лес — место, где рождается волшебство</p>
   </section>
@@ -453,51 +463,10 @@ footer {
     </div>
   </section>
 
-  <!-- СНЕГОВИК -->
+  <!-- ===== КАРТИНКА 2: СНЕГОВИК ===== -->
   <section class="image-section centered">
-    <div class="img-wrap">
-      <svg viewBox="0 0 900 900" xmlns="http://www.w3.org/2000/svg">
-        <defs>
-          <linearGradient id="ssky" x1="0" y1="0" x2="0" y2="1">
-            <stop offset="0" stop-color="#2a1210"/>
-            <stop offset="1" stop-color="#8a5a3a"/>
-          </linearGradient>
-          <linearGradient id="sground" x1="0" y1="0" x2="0" y2="1">
-            <stop offset="0" stop-color="#fdf6ec"/>
-            <stop offset="1" stop-color="#d8c8b0"/>
-          </linearGradient>
-        </defs>
-        <rect width="900" height="900" fill="url(#ssky)"/>
-        <g fill="#fff" opacity="0.85">
-          <circle cx="100" cy="100" r="2"/>
-          <circle cx="300" cy="80" r="1.5"/>
-          <circle cx="600" cy="120" r="2"/>
-          <circle cx="800" cy="60" r="1.5"/>
-          <circle cx="750" cy="200" r="1"/>
-          <circle cx="150" cy="250" r="1.5"/>
-        </g>
-        <path d="M0,900 L0,700 Q300,650 450,680 Q600,650 900,700 L900,900 Z" fill="url(#sground)"/>
-        <ellipse cx="450" cy="790" rx="180" ry="25" fill="#000" opacity="0.2"/>
-        <circle cx="450" cy="640" r="150" fill="#fafcff"/>
-        <circle cx="450" cy="440" r="115" fill="#fafcff"/>
-        <circle cx="450" cy="280" r="85" fill="#fafcff"/>
-        <circle cx="450" cy="590" r="8" fill="#1a1a1a"/>
-        <circle cx="450" cy="650" r="8" fill="#1a1a1a"/>
-        <circle cx="450" cy="710" r="8" fill="#1a1a1a"/>
-        <circle cx="420" cy="260" r="7" fill="#1a1a1a"/>
-        <circle cx="480" cy="260" r="7" fill="#1a1a1a"/>
-        <polygon points="450,285 495,295 450,305" fill="#ff7a1a"/>
-        <path d="M410,310 Q450,340 490,310" stroke="#1a1a1a" stroke-width="4" fill="none" stroke-linecap="round"/>
-        <rect x="400" y="180" width="100" height="15" rx="3" fill="#1a1a1a"/>
-        <rect x="415" y="120" width="70" height="65" fill="#1a1a1a"/>
-        <rect x="415" y="170" width="70" height="10" fill="#a8231a"/>
-        <path d="M370,350 Q450,380 530,350 L540,380 Q450,410 360,380 Z" fill="#a8231a"/>
-        <path d="M510,375 L540,470 L510,480 L490,385 Z" fill="#a8231a"/>
-        <line x1="345" y1="440" x2="240" y2="380" stroke="#6b4b2a" stroke-width="8" stroke-linecap="round"/>
-        <line x1="345" y1="440" x2="240" y2="410" stroke="#6b4b2a" stroke-width="6" stroke-linecap="round"/>
-        <line x1="555" y1="440" x2="660" y2="380" stroke="#6b4b2a" stroke-width="8" stroke-linecap="round"/>
-        <line x1="555" y1="440" x2="660" y2="410" stroke="#6b4b2a" stroke-width="6" stroke-linecap="round"/>
-      </svg>
+    <div class="img-wrap square">
+      <img src="img/snowman.jpg" alt="Снеговик" onerror="this.style.opacity='0'">
     </div>
     <p class="img-caption">Снеговик передаёт привет 👋</p>
   </section>
@@ -515,74 +484,10 @@ footer {
     <p class="hint" id="hint">Проведи по ёлке ↓</p>
   </section>
 
-  <!-- ДОМИК -->
+  <!-- ===== КАРТИНКА 3: СКАЗОЧНЫЙ ДОМИК ===== -->
   <section class="image-section">
-    <div class="img-wrap">
-      <svg viewBox="0 0 1200 600" xmlns="http://www.w3.org/2000/svg">
-        <defs>
-          <linearGradient id="hsky" x1="0" y1="0" x2="0" y2="1">
-            <stop offset="0" stop-color="#1a0f0c"/>
-            <stop offset="0.7" stop-color="#3a1a18"/>
-            <stop offset="1" stop-color="#6a3a2a"/>
-          </linearGradient>
-          <radialGradient id="windowglow">
-            <stop offset="0" stop-color="#ffd966" stop-opacity="0.9"/>
-            <stop offset="1" stop-color="#ffb84d" stop-opacity="0"/>
-          </radialGradient>
-        </defs>
-        <rect width="1200" height="600" fill="url(#hsky)"/>
-        <g fill="#fff" opacity="0.8">
-          <circle cx="100" cy="80" r="1.5"/>
-          <circle cx="300" cy="60" r="2"/>
-          <circle cx="500" cy="100" r="1.5"/>
-          <circle cx="800" cy="70" r="2"/>
-          <circle cx="1050" cy="90" r="1.5"/>
-          <circle cx="1150" cy="180" r="1"/>
-        </g>
-        <path d="M0,600 L0,480 Q400,450 600,470 Q800,450 1200,490 L1200,600 Z" fill="#f0e0c8"/>
-        <g fill="#1e5a36">
-          <polygon points="150,530 220,350 290,530"/>
-          <polygon points="900,530 970,340 1040,530"/>
-          <polygon points="1050,540 1110,380 1170,540"/>
-        </g>
-        <rect x="450" y="320" width="300" height="180" fill="#6b4b2a"/>
-        <g stroke="#4a3018" stroke-width="2">
-          <line x1="450" y1="340" x2="750" y2="340"/>
-          <line x1="450" y1="370" x2="750" y2="370"/>
-          <line x1="450" y1="400" x2="750" y2="400"/>
-          <line x1="450" y1="430" x2="750" y2="430"/>
-          <line x1="450" y1="460" x2="750" y2="460"/>
-        </g>
-        <polygon points="420,320 600,200 780,320" fill="#3a2018"/>
-        <path d="M420,320 Q510,300 600,200 Q690,300 780,320 L780,335 Q690,315 600,215 Q510,315 420,335 Z" fill="#fdf6ec"/>
-        <rect x="680" y="230" width="35" height="80" fill="#5a3018"/>
-        <g fill="#e8d8c0" opacity="0.5">
-          <circle cx="700" cy="210" r="12"/>
-          <circle cx="710" cy="185" r="15"/>
-          <circle cx="720" cy="160" r="18"/>
-        </g>
-        <circle cx="530" cy="400" r="60" fill="url(#windowglow)"/>
-        <circle cx="680" cy="400" r="60" fill="url(#windowglow)"/>
-        <rect x="500" y="370" width="60" height="60" fill="#ffd966" stroke="#4a3018" stroke-width="4"/>
-        <line x1="530" y1="370" x2="530" y2="430" stroke="#4a3018" stroke-width="3"/>
-        <line x1="500" y1="400" x2="560" y2="400" stroke="#4a3018" stroke-width="3"/>
-        <rect x="650" y="370" width="60" height="60" fill="#ffd966" stroke="#4a3018" stroke-width="4"/>
-        <line x1="680" y1="370" x2="680" y2="430" stroke="#4a3018" stroke-width="3"/>
-        <line x1="650" y1="400" x2="710" y2="400" stroke="#4a3018" stroke-width="3"/>
-        <rect x="575" y="410" width="50" height="90" fill="#4a3018"/>
-        <circle cx="615" cy="455" r="3" fill="#b8860b"/>
-        <g>
-          <circle cx="440" cy="325" r="5" fill="#ff4d4d"/>
-          <circle cx="480" cy="310" r="5" fill="#ffd700"/>
-          <circle cx="520" cy="295" r="5" fill="#4dd2ff"/>
-          <circle cx="560" cy="280" r="5" fill="#7cff6b"/>
-          <circle cx="600" cy="270" r="5" fill="#ff7ae0"/>
-          <circle cx="640" cy="280" r="5" fill="#ff9f43"/>
-          <circle cx="680" cy="295" r="5" fill="#ff4d4d"/>
-          <circle cx="720" cy="310" r="5" fill="#ffd700"/>
-          <circle cx="760" cy="325" r="5" fill="#4dd2ff"/>
-        </g>
-      </svg>
+    <div class="img-wrap wide">
+      <img src="img/house.jpg" alt="Сказочный домик" onerror="this.style.opacity='0'">
     </div>
     <p class="img-caption">И сказочный домик, где всегда ждут</p>
   </section>
@@ -672,7 +577,6 @@ makeGarlandTop(document.getElementById('garlandTop'), 14);
    ============================================================ */
 document.getElementById('themeToggle').addEventListener('click', () => {
   document.body.classList.toggle('dark');
-  drawForest();
 });
 
 /* ============================================================
@@ -818,191 +722,6 @@ musicBtn.addEventListener('click', () => {
 });
 
 /* ============================================================
-   ЛЕС НА CANVAS
-   ============================================================ */
-const forestCanvas = document.getElementById('forestCanvas');
-const fctx = forestCanvas.getContext('2d');
-
-function drawForest() {
-  const cssW = forestCanvas.clientWidth;
-  const cssH = forestCanvas.clientHeight;
-  if (!cssW || !cssH) return;
-
-  forestCanvas.width = cssW * dpr;
-  forestCanvas.height = cssH * dpr;
-  fctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-  const W = cssW, H = cssH;
-
-  const isDark = document.body.classList.contains('dark');
-
-  // ===== НЕБО =====
-  const skyGrad = fctx.createLinearGradient(0, 0, 0, H);
-  if (isDark) {
-    skyGrad.addColorStop(0, '#0a0820');
-    skyGrad.addColorStop(0.55, '#1a1848');
-    skyGrad.addColorStop(1, '#3a2a58');
-  } else {
-    skyGrad.addColorStop(0, '#2a1840');
-    skyGrad.addColorStop(0.55, '#5a3a70');
-    skyGrad.addColorStop(1, '#a86a80');
-  }
-  fctx.fillStyle = skyGrad;
-  fctx.fillRect(0, 0, W, H);
-
-  // ===== ЛУНА =====
-  const moonX = W * 0.8, moonY = H * 0.22, moonR = H * 0.09;
-  const moonGlow = fctx.createRadialGradient(moonX, moonY, moonR, moonX, moonY, moonR * 3.5);
-  moonGlow.addColorStop(0, 'rgba(255, 244, 208, 0.55)');
-  moonGlow.addColorStop(0.5, 'rgba(255, 244, 208, 0.15)');
-  moonGlow.addColorStop(1, 'rgba(255, 244, 208, 0)');
-  fctx.fillStyle = moonGlow;
-  fctx.fillRect(0, 0, W, H);
-  fctx.fillStyle = '#fff4d0';
-  fctx.beginPath();
-  fctx.arc(moonX, moonY, moonR, 0, Math.PI * 2);
-  fctx.fill();
-
-  // ===== ЗВЁЗДЫ =====
-  for (let i = 0; i < 100; i++) {
-    const x = Math.random() * W;
-    const y = Math.random() * H * 0.65;
-    const r = Math.random() * 1.4 + 0.3;
-    fctx.globalAlpha = 0.4 + Math.random() * 0.6;
-    fctx.fillStyle = '#ffffff';
-    fctx.beginPath();
-    fctx.arc(x, y, r, 0, Math.PI * 2);
-    fctx.fill();
-  }
-  fctx.globalAlpha = 1;
-
-  // ===== ФУНКЦИЯ РИСОВАНИЯ ЕЛИ =====
-  function drawFir(x, baseY, height, color, snowOpacity) {
-    const w = height * 0.6;
-    const tiers = 3 + Math.floor(Math.random() * 2);
-    const tierH = height / tiers;
-
-    // Ствол (для крупных)
-    if (height > H * 0.25) {
-      fctx.fillStyle = '#1a0f08';
-      fctx.fillRect(x - height * 0.025, baseY - tierH * 0.15, height * 0.05, tierH * 0.5);
-    }
-
-    // Ярусы
-    for (let i = 0; i < tiers; i++) {
-      const tierY = baseY - i * tierH * 0.85 - tierH;
-      const tierW = w * (1 - i * 0.15);
-      fctx.fillStyle = color;
-      fctx.beginPath();
-      fctx.moveTo(x, tierY);
-      fctx.lineTo(x - tierW / 2, tierY + tierH);
-      fctx.lineTo(x + tierW / 2, tierY + tierH);
-      fctx.closePath();
-      fctx.fill();
-    }
-
-    // Снежные шапки
-    if (snowOpacity > 0) {
-      fctx.strokeStyle = `rgba(255,255,255,${snowOpacity})`;
-      fctx.lineCap = 'round';
-      for (let i = 0; i < tiers; i++) {
-        const tierY = baseY - i * tierH * 0.85 - tierH;
-        const tierW = w * (1 - i * 0.15);
-        const branches = 3 + Math.floor(Math.random() * 2);
-        for (let b = 0; b < branches; b++) {
-          const pct = (b + 1) / (branches + 1);
-          const by = tierY + tierH * pct;
-          const halfW = (tierW / 2) * pct;
-          const segLen = halfW * 0.55;
-          fctx.lineWidth = Math.max(1, height * 0.006) + Math.random() * 1.2;
-          // Левый мазок
-          fctx.beginPath();
-          fctx.moveTo(x - halfW + 2, by + 1);
-          fctx.quadraticCurveTo(x - halfW + segLen * 0.5, by - 2, x - halfW + segLen, by + 1);
-          fctx.stroke();
-          // Правый мазок
-          fctx.beginPath();
-          fctx.moveTo(x + halfW - segLen, by + 1);
-          fctx.quadraticCurveTo(x + halfW - segLen * 0.5, by - 2, x + halfW - 2, by + 1);
-          fctx.stroke();
-        }
-      }
-    }
-  }
-
-  // ===== СЛОИ ЛЕСА =====
-  const groundY = H * 0.78;
-
-  // Дальний лес (туман)
-  const farColor = isDark ? 'rgba(45, 55, 90, 0.5)' : 'rgba(70, 60, 100, 0.45)';
-  for (let i = 0; i < 30; i++) {
-    const x = Math.random() * W;
-    const h = H * (0.1 + Math.random() * 0.14);
-    drawFir(x, groundY + Math.random() * H * 0.04, h, farColor, 0);
-  }
-
-  // Средний лес
-  const midColor = isDark ? '#152a1a' : '#2a3a28';
-  for (let i = 0; i < 16; i++) {
-    const x = Math.random() * W;
-    const h = H * (0.22 + Math.random() * 0.18);
-    drawFir(x, groundY + H * 0.08 + Math.random() * H * 0.05, h, midColor, 0.75);
-  }
-
-  // Ближний лес (крупные, по краям и центру)
-  const nearColor = isDark ? '#0a1a10' : '#182a18';
-  const bigTrees = [
-    { x: W * 0.06, y: groundY + H * 0.22, h: H * 0.6 },
-    { x: W * 0.94, y: groundY + H * 0.22, h: H * 0.65 },
-    { x: W * 0.2, y: groundY + H * 0.15, h: H * 0.45 },
-    { x: W * 0.82, y: groundY + H * 0.15, h: H * 0.42 }
-  ];
-  bigTrees.forEach(t => drawFir(t.x, t.y, t.h, nearColor, 0.95));
-
-  // ===== ЗЕМЛЯ / СУГРОБЫ =====
-  const snowGrad = fctx.createLinearGradient(0, H * 0.82, 0, H);
-  if (isDark) {
-    snowGrad.addColorStop(0, 'rgba(180, 195, 220, 0.85)');
-    snowGrad.addColorStop(1, 'rgba(120, 140, 170, 1)');
-  } else {
-    snowGrad.addColorStop(0, 'rgba(250, 240, 235, 0.95)');
-    snowGrad.addColorStop(1, 'rgba(200, 190, 200, 1)');
-  }
-  fctx.fillStyle = snowGrad;
-  fctx.beginPath();
-  fctx.moveTo(0, H * 0.9);
-  for (let x = 0; x <= W; x += W / 20) {
-    const bump = Math.sin(x * 0.015) * H * 0.025 + Math.random() * H * 0.015;
-    fctx.lineTo(x, H * 0.88 + bump);
-  }
-  fctx.lineTo(W, H);
-  fctx.lineTo(0, H);
-  fctx.closePath();
-  fctx.fill();
-
-  // ===== ТРОПИНКА =====
-  const pathGrad = fctx.createLinearGradient(0, H * 0.82, 0, H);
-  if (isDark) {
-    pathGrad.addColorStop(0, 'rgba(80, 90, 120, 0.35)');
-    pathGrad.addColorStop(1, 'rgba(50, 60, 80, 0.65)');
-  } else {
-    pathGrad.addColorStop(0, 'rgba(160, 150, 170, 0.3)');
-    pathGrad.addColorStop(1, 'rgba(120, 110, 130, 0.55)');
-  }
-  fctx.fillStyle = pathGrad;
-  fctx.beginPath();
-  fctx.moveTo(W * 0.5 - W * 0.02, H * 0.86);
-  fctx.quadraticCurveTo(W * 0.5, H * 0.92, W * 0.5 - W * 0.06, H);
-  fctx.lineTo(W * 0.5 + W * 0.06, H);
-  fctx.quadraticCurveTo(W * 0.5, H * 0.92, W * 0.5 + W * 0.02, H * 0.86);
-  fctx.closePath();
-  fctx.fill();
-}
-
-// Первая отрисовка после загрузки
-setTimeout(drawForest, 50);
-window.addEventListener('resize', () => setTimeout(drawForest, 100));
-
-/* ============================================================
    ЁЛКА ИЗ ИСКР (canvas + свайп)
    ============================================================ */
 const treeCanvas = document.getElementById('treeCanvas');
@@ -1017,10 +736,8 @@ function setupTreeCanvas() {
 setupTreeCanvas();
 window.addEventListener('resize', setupTreeCanvas);
 
-// Палитра
 const PALETTE = ['#ffd700', '#ff4d4d', '#4dd2ff', '#7cff6b', '#ff7ae0', '#ff9f43', '#ffffff'];
 
-// Ярусы ёлки (треугольники)
 const tiers = [
   { top: [200, 35], left: [105, 185], right: [295, 185] },
   { top: [200, 155], left: [70, 315], right: [330, 315] },
@@ -1045,7 +762,6 @@ function pointInTriangle(px, py, tri) {
   return (u >= 0) && (v >= 0) && (u + v < 1);
 }
 
-// Генерируем частицы
 const treeParticles = [];
 const GRID_STEP = 10;
 
@@ -1071,7 +787,6 @@ for (let y = 20; y < 465; y += GRID_STEP) {
   }
 }
 
-// Искры шлейфа
 const trailSparks = [];
 
 function spawnTrailSparks(x, y, dx, dy) {
@@ -1116,7 +831,6 @@ function drawTrailSparks() {
   });
 }
 
-// Звезда сверху
 function drawStar(alpha, ignited) {
   tctx.save();
   tctx.globalAlpha = alpha;
@@ -1138,22 +852,18 @@ function drawStar(alpha, ignited) {
   tctx.restore();
 }
 
-// ===== РИСОВАНИЕ ЁЛКИ =====
 let treeIgnited = false;
-let igniteProgress = 0;
 
 function drawTreeFrame(time) {
   tctx.clearRect(0, 0, TREE_W, TREE_H);
   const t = time / 1000;
 
-  // Золотая подсветка на земле
   const groundGrad = tctx.createRadialGradient(200, 470, 10, 200, 470, 180);
   groundGrad.addColorStop(0, 'rgba(255, 215, 0, ' + (treeIgnited ? 0.35 : 0.08) + ')');
   groundGrad.addColorStop(1, 'rgba(255, 215, 0, 0)');
   tctx.fillStyle = groundGrad;
   tctx.fillRect(0, 350, 400, 150);
 
-  // Ствол
   tctx.save();
   tctx.fillStyle = '#3a2010';
   tctx.beginPath();
@@ -1165,7 +875,6 @@ function drawTreeFrame(time) {
   tctx.fill();
   tctx.restore();
 
-  // Частицы ёлки
   treeParticles.forEach(p => {
     const flicker = 0.5 + 0.5 * Math.sin(t * p.speed + p.phase);
 
@@ -1195,11 +904,9 @@ function drawTreeFrame(time) {
     tctx.restore();
   });
 
-  // Шлейф-искры
   updateTrailSparks();
   drawTrailSparks();
 
-  // Звезда
   const starAlpha = treeIgnited ? 1 : 0.3 + 0.2 * Math.sin(t * 2.5);
   drawStar(starAlpha, treeIgnited);
 
@@ -1207,7 +914,6 @@ function drawTreeFrame(time) {
 }
 requestAnimationFrame(drawTreeFrame);
 
-// ===== ВЗАИМОДЕЙСТВИЕ =====
 let pointerActive = false;
 let lastPointer = { x: 0, y: 0 };
 
