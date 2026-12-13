@@ -10,6 +10,9 @@
 <style>
 * { margin: 0; padding: 0; box-sizing: border-box; }
 
+/* ============================================================
+   ТЕМЫ: Светлая (день/крем) и Тёмная (глубокий синий/фиолет)
+   ============================================================ */
 :root {
   --bg: #fdf6ec;
   --text: #2a1a10;
@@ -19,17 +22,20 @@
   --border: rgba(42,26,16,0.12);
   --shadow: 0 8px 32px rgba(42,26,16,0.1);
   --gold-grad: linear-gradient(135deg, #b8860b, #f4d35e, #b8860b);
+  --snow-color: rgba(180, 150, 120, 0.5);
 }
 
 body.dark {
-  --bg: #140a08;
-  --text: #f5e6d3;
-  --text-soft: #c4a888;
-  --card: #241412;
-  --accent: #ffd700;
-  --border: rgba(245,230,211,0.12);
-  --shadow: 0 8px 32px rgba(0,0,0,0.5);
-  --gold-grad: linear-gradient(135deg, #ffd700, #fff4b0, #ffd700);
+  /* Глубокий тёмно-синий с фиолетовым подтоном */
+  --bg: #0a0a1a;
+  --text: #f0f0fa;
+  --text-soft: #a8b0d0;
+  --card: #12142a; /* Тёмно-синий карточки */
+  --accent: #c0a0ff; /* Светло-фиолетовый акцент */
+  --border: rgba(200, 200, 255, 0.12);
+  --shadow: 0 8px 32px rgba(0,0,0,0.6);
+  --gold-grad: linear-gradient(135deg, #ffd700, #c0a0ff, #ffd700); /* Золото и фиолет */
+  --snow-color: rgba(220, 230, 255, 0.8); /* Снег ярче для тёмной темы */
 }
 
 body {
@@ -40,6 +46,7 @@ body {
   overflow-x: hidden;
   min-height: 100vh;
   line-height: 1.65;
+  font-size: 16px; /* База */
 }
 
 #snow, #fireworks {
@@ -170,7 +177,7 @@ main {
 }
 .greeting {
   font-family: 'Cormorant Garamond', serif;
-  font-size: 1.25rem;
+  font-size: 1.25rem; /* Чуть крупнее по умолчанию */
   line-height: 1.8;
   text-align: center;
 }
@@ -209,12 +216,10 @@ h2 {
   border-radius: 24px;
   box-shadow: var(--shadow);
   border: 1px solid var(--border);
-  background: linear-gradient(135deg, #1a0f0c 0%, #3a1a18 50%, #5a2a20 100%);
+  background: var(--card);
 }
-
 .img-wrap.wide { aspect-ratio: 2 / 1; }
 .img-wrap.square { aspect-ratio: 1 / 1; }
-
 .img-wrap img {
   display: block;
   width: 100%;
@@ -222,7 +227,6 @@ h2 {
   object-fit: cover;
   transition: opacity 0.8s;
 }
-
 .img-caption {
   text-align: center;
   color: var(--text-soft);
@@ -287,7 +291,6 @@ h2 {
   transition: opacity 0.8s, transform 0.8s;
 }
 .tree-section.visible { opacity: 1; transform: translateY(0); }
-
 .tree-canvas-wrap {
   position: relative;
   max-width: 400px;
@@ -295,7 +298,6 @@ h2 {
   border-radius: 24px;
   background: radial-gradient(ellipse at center bottom, rgba(255, 215, 0, 0.08), transparent 70%);
 }
-
 #treeCanvas {
   display: block;
   width: 100%;
@@ -305,7 +307,6 @@ h2 {
   touch-action: none;
   border-radius: 24px;
 }
-
 .tree-progress {
   position: absolute;
   bottom: 12px;
@@ -326,7 +327,6 @@ h2 {
   border-radius: 2px;
   transition: width 0.25s ease-out;
 }
-
 .hint {
   margin-top: 22px;
   color: var(--text-soft);
@@ -371,22 +371,55 @@ footer {
   margin-top: 4px;
 }
 
+/* ============================================================
+   МОБИЛЬНАЯ ВЕРСИЯ (увеличенные тексты)
+   ============================================================ */
 @media (max-width: 600px) {
+  body {
+    font-size: 18px; /* Увеличиваем базовый шрифт */
+  }
   .ctrl-btn { width: 44px; height: 44px; font-size: 18px; }
   .top-controls { top: 16px; right: 16px; gap: 8px; }
-  .card { padding: 28px 24px; }
-  .greeting { font-size: 1.1rem; }
+  .card {
+    padding: 28px 24px;
+  }
+  .greeting {
+    font-size: 1.35rem; /* Крупнее текст поздравления */
+    line-height: 1.7;
+  }
   .hero { padding: 20px 0 30px; }
   .garland-top { padding: 16px 20px; }
   .tree-progress { width: 160px; }
+
+  .h2-sub {
+    font-size: 1.05rem;
+    line-height: 1.5;
+    margin-bottom: 20px;
+  }
+  .wish-card {
+    padding: 24px 16px;
+  }
+  .wish-card h3 {
+    font-size: 1.3rem;
+  }
+  .wish-card p {
+    font-size: 1rem; /* Крупнее текст пожеланий */
+    line-height: 1.4;
+  }
+  .img-caption {
+    font-size: 1.15rem;
+    margin-top: 10px;
+  }
+  .hint {
+    font-size: 1.05rem;
+  }
+  .hint.celebrate {
+    font-size: 1.25rem;
+  }
+  .footer-line { font-size: 1.2rem; }
+  .footer-names { font-size: 1.35rem; }
 }
 </style>
-<!-- Обложка для соцсетей -->
-<meta property="og:title" content="С Новым годом!">
-<meta property="og:description" content="Пусть сбудется всё, о чём мечтается. Зажги ёлку и загадай желание!">
-<meta property="og:image" content="https://zs-13studio.github.io/s-novym-godom/preview.jpg">
-<meta property="og:url" content="https://zs-13studio.github.io/s-novym-godom/">
-<meta property="og:type" content="website">
 </head>
 <body>
 
@@ -417,7 +450,7 @@ footer {
   <!-- ===== КАРТИНКА 1: ЗИМНИЙ ЛЕС ===== -->
   <section class="image-section">
     <div class="img-wrap wide">
-      <img src="img/forest.jpg" alt="Зимний лес" onerror="this.style.opacity='0'">
+      <img src="img/forest.jpeg" alt="Зимний лес" onerror="this.style.opacity='0'">
     </div>
     <p class="img-caption">Зимний лес — место, где рождается волшебство</p>
   </section>
@@ -472,7 +505,7 @@ footer {
   <!-- ===== КАРТИНКА 2: СНЕГОВИК ===== -->
   <section class="image-section centered">
     <div class="img-wrap square">
-      <img src="img/snowman.jpg" alt="Снеговик" onerror="this.style.opacity='0'">
+      <img src="img/snowman.jpeg" alt="Снеговик" onerror="this.style.opacity='0'">
     </div>
     <p class="img-caption">Снеговик передаёт привет 👋</p>
   </section>
@@ -493,7 +526,7 @@ footer {
   <!-- ===== КАРТИНКА 3: СКАЗОЧНЫЙ ДОМИК ===== -->
   <section class="image-section">
     <div class="img-wrap wide">
-      <img src="img/house.jpg" alt="Сказочный домик" onerror="this.style.opacity='0'">
+      <img src="img/house.jpeg" alt="Сказочный домик" onerror="this.style.opacity='0'">
     </div>
     <p class="img-caption">И сказочный домик, где всегда ждут</p>
   </section>
@@ -543,8 +576,9 @@ for (let i = 0; i < 90; i++) {
 
 function drawSnow() {
   snowCtx.clearRect(0, 0, W, H);
+  // Берем цвет снега из CSS-переменной для адаптации к теме
   const isDark = document.body.classList.contains('dark');
-  snowCtx.fillStyle = isDark ? 'rgba(255,255,255,0.9)' : 'rgba(180,150,120,0.5)';
+  snowCtx.fillStyle = isDark ? 'rgba(220,230,255,0.8)' : 'rgba(180,150,120,0.5)';
   flakes.forEach(f => {
     snowCtx.beginPath();
     snowCtx.globalAlpha = f.opacity;
